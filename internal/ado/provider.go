@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jokellih/crtc/internal/provider"
+	"github.com/jack-work/crtc/internal/provider"
 	"github.com/microsoft/azure-devops-go-api/azuredevops/v7/git"
 )
 

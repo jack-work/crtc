@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/glamour"
-	"github.com/jokellih/crtc/internal/provider"
+	"github.com/jack-work/crtc/internal/provider"
 )
 
 // renderHeader renders the thread header

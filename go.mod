@@ -1,4 +1,4 @@
-module github.com/jokellih/crtc
+module github.com/jack-work/crtc
 
 go 1.24.0
 

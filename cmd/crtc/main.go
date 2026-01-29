@@ -9,11 +9,11 @@ import (
 	"strconv"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/jokellih/crtc/internal/ado"
-	"github.com/jokellih/crtc/internal/config"
-	"github.com/jokellih/crtc/internal/provider"
-	"github.com/jokellih/crtc/internal/telemetry"
-	"github.com/jokellih/crtc/internal/tui"
+	"github.com/jack-work/crtc/internal/ado"
+	"github.com/jack-work/crtc/internal/config"
+	"github.com/jack-work/crtc/internal/provider"
+	"github.com/jack-work/crtc/internal/telemetry"
+	"github.com/jack-work/crtc/internal/tui"
 )
 
 const version = "0.1.0"

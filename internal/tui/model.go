@@ -9,9 +9,9 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/jokellih/crtc/internal/config"
-	"github.com/jokellih/crtc/internal/editor"
-	"github.com/jokellih/crtc/internal/provider"
+	"github.com/jack-work/crtc/internal/config"
+	"github.com/jack-work/crtc/internal/editor"
+	"github.com/jack-work/crtc/internal/provider"
 )
 
 // Mode represents the current UI mode

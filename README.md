@@ -35,12 +35,12 @@
 
 ```bash
 # The one time you'll actually clone something
-git clone https://github.com/jokellih/crtc
+git clone https://github.com/jack-work/crtc
 cd crtc
 go build -o crtc ./cmd/crtc
 
 # Or if you trust the vibe
-go install github.com/jokellih/crtc/cmd/crtc@latest
+go install github.com/jack-work/crtc/cmd/crtc@latest
 ```
 
 ## Prerequisites
