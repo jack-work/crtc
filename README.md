@@ -1,108 +1,141 @@
-# ADO Review
+# CRTC
+## *Code Review Terminal Client*
+### "Everybody's a critic"
 
-A terminal user interface (TUI) for reviewing Azure DevOps pull request comment threads with markdown rendering, vim-style navigation, and inline editing capabilities.
+```
+   ██████╗██████╗ ████████╗ ██████╗
+  ██╔════╝██╔══██╗╚══██╔══╝██╔════╝
+  ██║     ██████╔╝   ██║   ██║
+  ██║     ██╔══██╗   ██║   ██║
+  ╚██████╗██║  ██║   ██║   ╚██████╗
+   ╚═════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝
+```
 
-## Features
+---
 
-- 📝 **Markdown Rendering** - Comment content is rendered with full markdown support using glamour
-- ⌨️ **Vim-style Navigation** - Navigate comments with j/k/gg/G and other familiar keybindings
-- ✏️ **Inline Editing** - Edit your own comments directly in the TUI
-- 📤 **External Editor** - Open comments in your preferred editor (nvim, vim, VS Code, etc.)
-- 📋 **Clipboard Integration** - Copy comment content (`yy`) or link (`yl`) to clipboard
-- 👁️ **Visual Mode** - Vim-style visual selection for copying
-- 🔍 **fzf Integration** - Interactive selection of orgs, repos, PRs, and threads
-- 🎨 **Beautiful TUI** - Built with Bubble Tea for a responsive, colorful interface
-- 🔐 **Azure CLI Auth** - Seamlessly uses your existing `az login` credentials
+## 🎬 The Review
+
+**SISKEL:** Well Roger, I just spent the last hour reviewing code reviews in my terminal, and I have to say... *adjusts glasses* ...this is what happens when someone lets an AI loose on a codebase at 2 AM.
+
+**EBERT:** Gene, you're being too kind. This thing was vibe coded. I mean that literally. Someone typed "make me a TUI for Azure DevOps" and just... kept hitting enter. And you know what? *It actually works.*
+
+**SISKEL:** The audacity. They've got vim keybindings, markdown rendering, even little spinners. It's like someone read the Charm documentation and said "yes, all of it."
+
+**EBERT:** I counted at least three different filter modes. THREE. You can filter by author, by "my PRs," by search text. Did we need all that? Absolutely not. Am I going to use all of it? ...Also no. But I *could*.
+
+**SISKEL:** The ASCII art during loading is a nice touch. Very "I learned to code in the 80s even though this was clearly written last week."
+
+**EBERT:** 👍 Thumbs up. It's overengineered, it's got more layers than a Thanksgiving trifle, but when I wanted to read a PR comment without opening a browser? It delivered.
+
+**SISKEL:** 👍 Reluctant thumbs up. I hate that I like it.
+
+---
 
 ## Installation
 
 ```bash
-# Clone and build
-git clone https://github.com/jokellih/ado-review
-cd ado-review
-go build -o ado-review ./cmd/ado-review
+# The one time you'll actually clone something
+git clone https://github.com/jokellih/crtc
+cd crtc
+go build -o crtc ./cmd/crtc
 
-# Or install directly
-go install github.com/jokellih/ado-review/cmd/ado-review@latest
+# Or if you trust the vibe
+go install github.com/jokellih/crtc/cmd/crtc@latest
 ```
 
 ## Prerequisites
 
-- Go 1.22 or later
-- Azure CLI (`az`) installed and logged in (`az login`)
-- [fzf](https://github.com/junegunn/fzf) (optional, for interactive selection)
+- Go 1.22+ (because we're not animals)
+- Azure CLI, logged in (`az login`, you know the drill)
+- A burning desire to avoid the Azure DevOps web UI
 
 ## Usage
 
-### Mock Mode (Testing)
-
-Run with mock data to test the interface without connecting to Azure DevOps:
+### Explorer Mode (The Full Experience™)
 
 ```bash
-./ado-review --mock
+# Browse your repos like it's 1999
+crtc --org myorg --project myproject
+
+# With tracing, for the paranoid
+crtc --org myorg --project myproject --trace
 ```
 
-### Interactive Selection (requires fzf)
-
-If you run without all required parameters, fzf will guide you through selection:
+### Direct Access (I Know What I Want)
 
 ```bash
-./ado-review --org myorg --project myproject
-# fzf will prompt for repo -> PR -> thread
+# Open a specific PR
+crtc --url "https://dev.azure.com/org/project/_git/repo/pullrequest/12345"
+
+# The verbose way
+crtc --org myorg --project myproject --repo myrepo --pr 12345
+
+# Jump straight to a thread
+crtc --org myorg --project myproject --repo myrepo --pr 12345 --thread 67890
 ```
 
-### Direct Access
+### Mock Mode (Trust Issues)
 
 ```bash
-./ado-review --org myorg --project myproject --repo myrepo --pr 12345 --thread 67890
+# See what it does without touching anything real
+crtc --mock
 ```
 
 ## Key Bindings
 
-### Navigation
+Because we put vim bindings on everything now. It's the law.
 
-| Key | Action |
-|-----|--------|
-| `j` / `↓` / `Ctrl+j` | Move to next comment |
-| `k` / `↑` / `Ctrl+k` | Move to previous comment |
-| `gg` | Jump to first comment |
-| `G` | Jump to last comment |
+### Explorer View
 
-### Copy (Yank)
+| Key | What It Does |
+|-----|--------------|
+| `j/k` | Navigate (groundbreaking, I know) |
+| `m` | My PRs only (narcissist mode) |
+| `a` | Filter by author (stalk your colleagues) |
+| `/` | Search (it's fuzzy! everything is fuzzy!) |
+| `enter` | Select thing |
+| `esc` | Go back / clear filter / existential escape |
+| `r` | Refresh |
+| `?` | Help (you'll need it) |
+| `q` | Quit (the coward's way out) |
 
-| Key | Action |
-|-----|--------|
-| `yy` / `Y` | Copy comment content to clipboard |
+### Thread View
+
+| Key | What It Does |
+|-----|--------------|
+| `j/k` | Navigate comments |
+| `gg` | First comment |
+| `G` | Last comment |
+| `yy` | Copy comment content |
 | `yl` | Copy link to comment |
-| `v` | Enter visual mode |
-| `V` | Copy entire comment (visual line) |
+| `e` | Edit your comment (inline) |
+| `E` | Edit in external editor (fancy) |
+| `r` | Reply |
+| `d` | Delete (with confirmation, we're not monsters) |
+| `?` | Full help overlay |
 
-### Actions
+## Telemetry
 
-| Key | Action | Context |
-|-----|--------|---------|
-| `e` | Edit comment (inline) | Own comments only |
-| `E` | Edit comment (external editor) | Own comments only |
-| `r` | Reply to comment | Any comment |
-| `d` | Delete comment | Own comments only |
+Yes, we have telemetry. No, it doesn't phone home. It writes to `~/.crtc/traces/` so you can obsess over how long your API calls take.
 
-### Editing
+```bash
+# Enable tracing
+crtc --org myorg --project myproject --trace
 
-| Key | Action |
-|-----|--------|
-| `Ctrl+s` | Submit edit/reply |
-| `Esc` | Cancel edit |
+# See where the traces live
+crtc --show-traces
+```
 
-### General
-
-| Key | Action |
-|-----|--------|
-| `?` | Toggle full help |
-| `q` / `Ctrl+c` | Quit |
+The trace files are JSONL, because we're cultured. Each entry includes:
+- Operation name
+- Start/end times
+- Duration (in case you want to complain about Azure)
+- Whether it hit the network
+- Any errors (there will be errors)
 
 ## Configuration
 
-Configuration file: `~/.config/ado-review/config.toml`
+`~/.config/crtc/config.toml` — or wherever XDG says it should be.
 
 ```toml
 [azure]
@@ -110,76 +143,58 @@ organization = "myorg"
 project = "myproject"
 
 [editor]
-command = "nvim"        # External editor command
-prefer_external = false # Default to inline editing
-
-[theme]
-# Future: custom color overrides
-```
-
-## Project Structure
-
-```
-ado-review/
-├── cmd/
-│   └── ado-review/
-│       └── main.go                 # Entry point
-├── internal/
-│   ├── provider/
-│   │   ├── provider.go             # Provider interface & types
-│   │   └── mock.go                 # Mock implementation
-│   ├── selector/
-│   │   └── selector.go             # fzf-based selection
-│   ├── tui/
-│   │   ├── model.go                # Main Bubble Tea model
-│   │   ├── keymap.go               # Key bindings
-│   │   ├── styles.go               # Lipgloss styles
-│   │   ├── comment.go              # Comment rendering
-│   │   ├── editor.go               # Inline editor component
-│   │   └── hud.go                  # Context-sensitive HUD
-│   ├── config/
-│   │   └── config.go               # TOML config loading
-│   ├── editor/
-│   │   └── external.go             # External editor launcher
-│   └── ado/
-│       ├── client.go               # Azure DevOps API client
-│       ├── auth.go                 # Azure CLI auth
-│       └── types.go                # Legacy types (deprecated)
-├── go.mod
-└── README.md
+command = "nvim"  # or "code --wait" if you're that person
 ```
 
 ## Architecture
 
-The application follows a clean separation of concerns:
-
-- **Provider Pattern**: `internal/provider` defines the interface for data access, with mock and real ADO implementations
-- **Selector**: `internal/selector` handles fzf-based interactive selection, isolated from the TUI
-- **TUI**: `internal/tui` contains all Bubble Tea UI components
-- **Config**: Standard XDG-compliant configuration loading
-
-## Development
-
-```bash
-# Run tests
-go test ./...
-
-# Build
-go build ./cmd/ado-review
-
-# Run with mock data
-go run ./cmd/ado-review --mock
+```
+crtc/
+├── cmd/crtc/           # Entry point (it's a main.go, what did you expect)
+├── internal/
+│   ├── ado/            # Azure DevOps client, auth, queries
+│   ├── config/         # TOML loading with defaults
+│   ├── editor/         # External editor launching
+│   ├── provider/       # Interface + mock (for testing AND production, somehow)
+│   ├── selector/       # fzf integration that we barely use
+│   ├── telemetry/      # Tracing that definitely works
+│   └── tui/            # The whole Bubble Tea situation
+│       ├── explorer.go # Repo/PR browsing
+│       ├── prview.go   # Thread list with search
+│       ├── model.go    # Single thread view
+│       └── styles.go   # Purple. So much purple.
 ```
 
 ## Dependencies
 
-- [Bubble Tea](https://github.com/charmbracelet/bubbletea) - TUI framework
-- [Bubbles](https://github.com/charmbracelet/bubbles) - TUI components
-- [Lipgloss](https://github.com/charmbracelet/lipgloss) - Terminal styling
-- [Glamour](https://github.com/charmbracelet/glamour) - Markdown rendering
-- [Azure DevOps Go SDK](https://github.com/microsoft/azure-devops-go-api) - ADO API client
-- [fzf](https://github.com/junegunn/fzf) - Fuzzy finder (external dependency)
+We use the entire Charm ecosystem because why choose when you can have it all:
+
+- [Bubble Tea](https://github.com/charmbracelet/bubbletea) — The Elm Architecture, in your terminal
+- [Bubbles](https://github.com/charmbracelet/bubbles) — Pre-built components
+- [Lipgloss](https://github.com/charmbracelet/lipgloss) — CSS but make it terminal
+- [Glamour](https://github.com/charmbracelet/glamour) — Markdown rendering
+- [Azure DevOps Go SDK](https://github.com/microsoft/azure-devops-go-api) — Microsoft's gift to us
+
+## The Vibe Code Disclaimer
+
+This project was developed using what the industry now calls "vibe coding" — a methodology where you describe what you want, an AI writes it, and you hope for the best.
+
+Was any of this manually reviewed? *Sort of.*
+
+Does it work? *Surprisingly, yes.*
+
+Will there be bugs? *Absolutely.*
+
+Is the code beautiful? *Beauty is in the eye of the beholder, and the beholder was a large language model at 2 AM.*
+
+## Contributing
+
+Found a bug? Of course you did. Open an issue. Or don't. We're all just doing our best here.
 
 ## License
 
-MIT
+MIT — Do whatever you want. We certainly did.
+
+---
+
+*"Two thumbs up, would vibe code again"* — Not Actually Siskel & Ebert
