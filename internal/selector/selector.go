@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jokellih/ado-review/internal/provider"
+	"github.com/jokellih/crtc/internal/provider"
 )
 
 // Selector provides fzf-based selection for ADO resources

@@ -1,4 +1,4 @@
-module github.com/jokellih/ado-review
+module github.com/jokellih/crtc
 
 go 1.24.0
 

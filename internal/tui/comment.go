@@ -5,14 +5,14 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/glamour"
-	"github.com/jokellih/ado-review/internal/provider"
+	"github.com/jokellih/crtc/internal/provider"
 )
 
 // renderHeader renders the thread header
 func (m *Model) renderHeader() string {
 	var sb strings.Builder
 
-	title := m.styles.HeaderTitle.Render("ADO Review")
+	title := m.styles.HeaderTitle.Render("CRTC")
 	sb.WriteString(title)
 
 	if m.thread.Context != nil {

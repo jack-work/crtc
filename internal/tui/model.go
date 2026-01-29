@@ -9,9 +9,9 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/jokellih/ado-review/internal/config"
-	"github.com/jokellih/ado-review/internal/editor"
-	"github.com/jokellih/ado-review/internal/provider"
+	"github.com/jokellih/crtc/internal/config"
+	"github.com/jokellih/crtc/internal/editor"
+	"github.com/jokellih/crtc/internal/provider"
 )
 
 // Mode represents the current UI mode

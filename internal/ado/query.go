@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/jokellih/ado-review/internal/provider"
+	"github.com/jokellih/crtc/internal/provider"
 	"github.com/microsoft/azure-devops-go-api/azuredevops/v7/git"
 )
 
